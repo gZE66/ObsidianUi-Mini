@@ -1833,8 +1833,9 @@ local Floats = New("Frame", {
 local Overlay = New("Frame", {
     BackgroundTransparency = 1,
     Size = UDim2.fromScale(1, 1),
-    ZIndex = 20,
+    ZIndex = 5000,
     Active = false,
+    ClipsDescendants = false,
     Parent = ScreenGui,
 })
 
@@ -15566,7 +15567,12 @@ MiniHost.ScrollBarThickness = 3
 MiniHost.ScrollBarImageColor3 = Library.Scheme.AccentColor
 MiniHost.VerticalScrollBarInset = Enum.ScrollBarInset.None
 MiniHost.ZIndex = 20
+MiniHost.ClipsDescendants = true
 MiniHost.Parent = Library.ScreenGui
+
+if not table.find(Library.DraggableElements, MiniHost) then
+    table.insert(Library.DraggableElements, MiniHost)
+end
 
 local MiniHostLayout = Instance.new("UIListLayout")
 MiniHostLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -15627,7 +15633,7 @@ local DraggableToggle = Library:AddDraggableButton({
 local ToggleButton = DraggableToggle.Button
 ToggleButton.Name = "ObsidianMiniToggle"
 ToggleButton.Position = UDim2.fromOffset(12, 12)
-ToggleButton.ZIndex = 100
+ToggleButton.ZIndex = 6000
 ToggleButton.Visible = true
 
 local Mini = {
