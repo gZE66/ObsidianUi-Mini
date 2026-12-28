@@ -1,4 +1,4 @@
-local CoreURL = "替换为 Obsidian_Mini_Core.lua 的 raw 地址"
+local CoreURL = "https://raw.githubusercontent.com/gZE66/ObsidianUi-Mini/refs/heads/main/ObsidianUi%20Mini.lua"
 local Mini = loadstring(game:HttpGet(CoreURL))()
 local Library = Mini.Library
 local GroupboxOne = Mini.Groupbox1
