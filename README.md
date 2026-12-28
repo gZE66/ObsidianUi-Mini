@@ -45,14 +45,14 @@ named groupboxes.
 
 | File | Description |
 | --- | --- |
-| `Obsidian_Mini_Core.lua` | UI core, Mini framework, animations, theme APIs, and groupbox management. |
-| `Obsidian_Mini_Call.lua` | Example script showing how to load the core and create controls, tabs, and groupboxes. |
+| `ObsidianUi Mini.lua` | UI core, Mini framework, animations, theme APIs, and groupbox management. |
+| `Example.lua` | Example script showing how to load the core and create controls, tabs, and groupboxes. |
 
 ### Installation
 
-1. Upload `Obsidian_Mini_Core.lua` to a location that provides a raw file URL.
+1. Upload `ObsidianUi Mini.lua` to a location that provides a raw file URL.
 2. Copy the raw URL of the uploaded core file.
-3. Open `Obsidian_Mini_Call.lua`.
+3. Open `Example.lua`.
 4. Replace the `CoreURL` value at the top of the call file with your raw URL.
 5. Run the call file in an environment that supports the Roblox APIs used by the project.
 
@@ -229,7 +229,7 @@ Group:AddColorPicker("ColorId", {
 })
 ```
 
-Other available control methods are demonstrated in `Obsidian_Mini_Call.lua`.
+Other available control methods are demonstrated in `Example.lua`.
 
 #### Color picker interaction
 
@@ -282,14 +282,14 @@ Obsidian Mini 是一个基于 Obsidian UI 库构建的紧凑型界面框架，�
 
 | 文件 | 说明 |
 | --- | --- |
-| `Obsidian_Mini_Core.lua` | UI 核心、Mini 框架、动画、主题 API 和分组框管理。 |
-| `Obsidian_Mini_Call.lua` | 调用示例，演示如何加载核心、创建控件、选项卡和分组框。 |
+| `ObsidianUi Mini.lua` | UI 核心、Mini 框架、动画、主题 API 和分组框管理。 |
+| `Example.lua` | 调用示例，演示如何加载核心、创建控件、选项卡和分组框。 |
 
 ### 安装
 
-1. 将 `Obsidian_Mini_Core.lua` 上传到能够提供 Raw 文件链接的平台。
+1. 将 `ObsidianUi Mini.lua` 上传到能够提供 Raw 文件链接的平台。
 2. 复制核心文件的 Raw 地址。
-3. 打开 `Obsidian_Mini_Call.lua`。
+3. 打开 `Example.lua`。
 4. 将调用文件顶部的 `CoreURL` 替换为核心文件的 Raw 地址。
 5. 在支持项目所使用 Roblox API 的环境中运行调用文件。
 
@@ -459,7 +459,7 @@ Group:AddColorPicker("ColorId", {
 })
 ```
 
-其他控件的调用方式可以参考 `Obsidian_Mini_Call.lua`。
+其他控件的调用方式可以参考 `Example.lua`。
 
 #### 颜色选择器交互
 
