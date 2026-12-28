@@ -1,4 +1,4 @@
-local CoreURL = "https://raw.githubusercontent.com/gZE66/ObsidianUi-Mini/refs/heads/main/ObsidianUi%20Mini.lua"
+local CoreURL = "替换为 Obsidian_Mini_Core.lua 的 raw 地址"
 local Mini = loadstring(game:HttpGet(CoreURL))()
 local Library = Mini.Library
 local GroupboxOne = Mini.Groupbox1
@@ -187,6 +187,34 @@ GroupboxTwo:AddButton({
         Mini:Destroy()
     end,
 })
+
+local CustomTab = Mini:AddTab({
+    Name = "自定义分组示例",
+    Icon = "layers",
+    Title = "自定义分组框",
+})
+
+local CustomGroupbox = Mini:AddGroupbox(
+    CustomTab,
+    "自定义分组框标题",
+    "sparkles"
+)
+
+CustomGroupbox:AddLabel("这个分组框由调用者自行创建")
+CustomGroupbox:AddButton({
+    Text = "自定义分组按钮",
+    Func = function()
+        Mini:Notify("自定义分组框按钮已触发", 3)
+    end,
+})
+
+local AnotherCustomGroupbox = Mini:CreateGroupbox(
+    "独立创建的分组框",
+    "box"
+)
+
+Mini:AddGroupbox(CustomTab, AnotherCustomGroupbox)
+AnotherCustomGroupbox:AddLabel("也可以先创建，再添加到指定选项卡")
 
 local function CreateDemoGroupbox(Name, Icon)
     local Box = Mini.Tab:AddGroupbox({
@@ -412,5 +440,25 @@ GroupboxFourAdvanced:AddSlider("AdvancedSettingsSlider", {
 
 Mini:AddGroupbox("界面与系统设置", GroupboxFourExtra)
 Mini:AddGroupbox("界面与系统设置", GroupboxFourAdvanced)
+
+local UserGroupbox = Mini:AddGroupbox("界面与系统设置", "我的自定义分组框", "folder-cog")
+UserGroupbox:AddLabel("这是通过公开 API 创建的自定义分组框")
+UserGroupbox:AddToggle("UserCreatedGroupToggle", {
+    Text = "自定义功能开关",
+    Default = false,
+})
+
+local UserAdvancedGroupbox = Mini:CreateGroupbox({
+    Title = "自定义高级选项",
+    Icon = "wand-sparkles",
+})
+Mini:AddGroupbox("界面与系统设置", UserAdvancedGroupbox)
+UserAdvancedGroupbox:AddSlider("UserCreatedGroupSlider", {
+    Text = "自定义数值",
+    Default = 35,
+    Min = 0,
+    Max = 100,
+    Rounding = 0,
+})
 
 return Mini

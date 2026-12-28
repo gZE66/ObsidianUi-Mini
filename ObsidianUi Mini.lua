@@ -5450,6 +5450,29 @@ do
             end, false, "no_top_left")
         ColorMenu.List.Padding = UDim.new(0, 0)
         ColorPicker.ColorMenu = ColorMenu
+        table.insert(ColorPicker.Connections, UserInputService.InputBegan:Connect(function(Input)
+            if not ColorMenu.Active or ColorPicker.Destroyed or not IsClickInput(Input, true) then
+                return
+            end
+
+            local Position = Input.Position
+            local function IsInside(Object)
+                if not Object or not Object.Parent or not Object.Visible then
+                    return false
+                end
+
+                local ObjectPosition = Object.AbsolutePosition
+                local ObjectSize = Object.AbsoluteSize
+                return Position.X >= ObjectPosition.X
+                    and Position.X <= ObjectPosition.X + ObjectSize.X
+                    and Position.Y >= ObjectPosition.Y
+                    and Position.Y <= ObjectPosition.Y + ObjectSize.Y
+            end
+
+            if not IsInside(ColorMenu.Menu) and not IsInside(Holder) then
+                ColorMenu:Close()
+            end
+        end))
         local OriginalColorMenuOpen = ColorMenu.Open
         ColorMenu.Open = function(self)
             OriginalColorMenuOpen(self)
@@ -16062,6 +16085,12 @@ function Mini:AddTab(Info, IconName, Groupbox)
 end
 
 function Mini:CreateGroupbox(Name, IconName)
+    if typeof(Name) == "table" then
+        local Info = Name
+        Name = Info.Title or Info.Name or "新建分组框"
+        IconName = Info.IconName or Info.Icon or IconName
+    end
+
     local Box = Mini.Tab:AddGroupbox({
         Side = 1,
         Name = tostring(Name or "新建分组框"),
